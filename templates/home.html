@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card p-4">
+            <h3 class="text-center mb-4">Student Habit Input Form</h3>
+            <form action="{% url 'predict' %}" method="POST">
+                {% csrf_token %}
+                <div class="row">
+                    <!-- Column 1 -->
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Study Hours (1-10)</label>
+                            <input type="number" step="0.1" name="study_hours" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Sleep Hours (1-10)</label>
+                            <input type="number" step="0.1" name="sleep_hours" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Social Media Usage (1-5)</label>
+                            <input type="number" step="0.1" name="social_media" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Screen Time (1-10)</label>
+                            <input type="number" step="0.1" name="screen_time" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Diet Quality (1-10)</label>
+                            <input type="number" step="0.1" name="diet_quality" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Mental Health Rating (1-10)</label>
+                            <input type="number" step="0.1" name="mental_health" class="form-control" required>
+                        </div>
+                    </div>
+                    <!-- Column 2 -->
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Physical Activity (0-5)</label>
+                            <input type="number" step="0.1" name="physical_activity" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Attendance % (0-100)</label>
+                            <input type="number" step="0.1" name="attendance" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Stress Level (1-10)</label>
+                            <input type="number" step="0.1" name="stress_level" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Internet Usage (1-10)</label>
+                            <input type="number" step="0.1" name="internet_usage" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Extra-Curricular (0 or 1)</label>
+                            <input type="number" name="extra_curricular" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Time Management (1-10)</label>
+                            <input type="number" step="0.1" name="time_management" class="form-control" required>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-success w-100 mt-3">Predict Performance</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

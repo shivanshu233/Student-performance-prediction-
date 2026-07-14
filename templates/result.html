@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card p-5 text-center">
+            <h2 class="mb-4">Prediction Result</h2>
+            <div class="alert {% if main_result == 'High' %}alert-success{% elif main_result == 'Medium' %}alert-warning{% else %}alert-danger{% endif %} py-4">
+                <h1 class="display-4">{{ main_result }}</h1>
+                <p class="lead">Performance Category</p>
+            </div>
+            
+            <hr>
+            <h4>Algorithm Comparisons</h4>
+            <table class="table table-bordered mt-3">
+                <thead class="table-light">
+                    <tr>
+                        <th>Algorithm</th>
+                        <th>Prediction</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for name, pred in all_results.items %}
+                    <tr>
+                        <td>{{ name }}</td>
+                        <td>{{ pred }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <a href="{% url 'home' %}" class="btn btn-outline-primary mt-3">Predict Again</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
