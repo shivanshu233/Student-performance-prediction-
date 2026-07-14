@@ -52,3 +52,4 @@ We implemented and compared four classification algorithms:
 
 ## 6. Project Flow
 User Registration -> Login -> Input Habits -> Model Inference -> Display Results & Comparison.
+# Student-performance-prediction-
